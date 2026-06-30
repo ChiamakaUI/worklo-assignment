@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { RoleSelectLogin } from '@/components/role-select-login';
 import { isSupabaseConfigured } from '@/lib/supabase';
+import { LoginForm } from '@/components/login-form';
 
 export default function Page() {
   const { user, userProfile, loading } = useAuth();
@@ -92,7 +93,7 @@ export default function Page() {
         )}
 
         <Suspense fallback={<div className="text-sm text-[#8B9BB4]">Loading...</div>}>
-          <RoleSelectLogin />
+          {process.env.NEXT_PUBLIC_DEMO_MODE === 'true' ? <RoleSelectLogin /> : <LoginForm />}{' '}
         </Suspense>
       </div>
     </div>
