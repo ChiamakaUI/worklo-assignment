@@ -1,207 +1,71 @@
-# Worklo — Professional Services Automation Platform
+# Worklo — Full-Stack Assignment
 
-Worklo is a full-stack PSA (Professional Services Automation) platform for managing projects, tasks, time tracking, workflows, and client relationships. Built with Next.js 15, React 19, TypeScript, and Supabase.
+Welcome to the Worklo Full-Stack Assignment!
 
----
+Worklo is a PSA (Professional Services Automation) platform for managing projects, tasks, time tracking, and client relationships. In this exercise you'll extend the existing codebase by building a real feature end-to-end — touching the database, backend API, and frontend UI.   
 
-## Tech Stack
+Focus on quality over completeness. Submit what you have when time is up.
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 15.5 (App Router) |
-| Language | TypeScript 5 / React 19 |
-| Database & Auth | Supabase (PostgreSQL + JWT) |
-| Styling | Tailwind CSS 3 (dark mode) |
-| Components | Radix UI primitives |
-| Data Fetching | SWR |
-| Validation | Zod 4 |
-| Charts | Recharts |
-| Animations | Framer Motion |
-| Email | Nodemailer (SMTP) |
-| Rate Limiting | Upstash Redis (optional) |
-| Testing | Vitest + Playwright |
-| Deployment | Vercel / standalone Docker |
+If you have any questions, feel free to reach out — we're happy to clarify anything.
 
----
+## Time Consideration
 
-## Features
+This assignment is scoped for **3–4 hours**. If you hit that limit, submit what you have and use `README.md` to describe what you'd finish next.
 
-- **Dashboard** — personalized overview of projects, tasks, collaborators, and deadlines
-- **Project management** — full project lifecycle with assignments, updates, issues, and stakeholders
-- **Task management** — task tracking with week allocations and time entries
-- **Time tracking** — clock in/out sessions and time entry logs
-- **Accounts** — client account management with member roles and invitations
-- **Client portal** — dedicated portal for external clients to review and approve project work
-- **Admin panel** — user management, role management, and pending user approvals
-- **Workflow engine** — configurable workflow templates with nodes, connections, approvals, and history
-- **Analytics** — dashboards for accounts, projects, team, time, and workflow metrics
-- **Capacity planning** — resource availability and capacity tracking by user, department, and organization
-- **RBAC** — dynamic role-based access control with granular permissions, departments, and a superadmin system role
-- **Onboarding** — superadmin setup flow for new installations
-
----
+---    
 
 ## Getting Started
 
-### Prerequisites
+You'll need **Node.js 18+** and a free [Supabase](https://supabase.com) project.
 
-- Node.js 18+
-- A free [Supabase](https://supabase.com) project
-
-### Setup
-
-```bash
-# 1. Clone the repo
-git clone <your-fork-url>
-cd worklo
-
-# 2. Install dependencies
+```bash  
+# 1. Fork this repo and clone your fork
 npm install
 
-# 3. Configure environment variables
+# 2. Set up environment variables
 cp .env.local.template .env.local
-# Edit .env.local and fill in your Supabase credentials (see below)
+# Fill in your Supabase URL and keys
 
-# 4. Run the database schema
-# Go to Supabase dashboard → SQL Editor → paste and run supabase/schema.sql
+# 3. Run the database schema
+# → Supabase dashboard → SQL Editor → paste and run supabase/schema.sql
 
-# 5. Start the development server
-npm run dev
-# App runs at http://localhost:3000
+# 4. Start the dev server
+npm run dev   # Next.js on http://localhost:3000
 ```
 
 ---
 
-## Environment Variables
+## Task Overview
 
-Copy `.env.local.template` to `.env.local` and fill in the values.
+Build an **Admin panel** with a "Users" tab and a "Roles" tab so administrators can view, search, and manage the people and roles in their organization.
 
-### Required
-
-| Variable | Description | Where to find |
-|---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | Dashboard → Settings → API |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` | Supabase anon/publishable key | Dashboard → Settings → API |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role key for server-side ops | Dashboard → Settings → API |
-
-### Optional
-
-| Variable | Description |
-|---|---|
-| `NEXT_PUBLIC_APP_URL` | Frontend URL (default: `http://localhost:3000`) |
-| `NEXT_PUBLIC_DEMO_MODE` | Set `true` to enable quick-login demo buttons |
-| `SETUP_SECRET` | Secret for first superadmin setup at `/admin/superadmin-setup` |
-| `CRON_SECRET` | Secret for scheduled cron jobs |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | SMTP config for invitation emails |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis for API rate limiting |
-| `ENABLE_RATE_LIMIT` | Set `true` to enable rate limiting |
-| `LOG_LEVEL` | Logging verbosity: `debug`, `info`, `warn`, `error` |
+- Set up the "Users" and "Roles" tab structure under `/admin`
+- Add a users table that displays each user's name, email, avatar, and assigned role(s)
+- Add support for filtering the users table via a "Search" input field
+- Add support for removing a user from the organization via the "more" icon button dropdown menu
+- Add support for viewing all roles with their name, department, hierarchy level, and member count in the "Roles" tab
+- Add support for renaming a role inline in the "Roles" tab
+- [Bonus] Add cursor-based pagination to the users table
 
 ---
 
-## Scripts
+## How We Evaluate
 
-```bash
-npm run dev          # Start development server (http://localhost:3000)
-npm run build        # Production build
-npm start            # Start production server
-npm run lint         # Run ESLint
-npm run lint:fix     # Auto-fix lint issues
-npm run format       # Prettier formatting
-npm run format:check # Check formatting without writing
-npm run test         # Run Vitest unit tests
-```
+- **Full-stack integration** — data flows correctly end-to-end
+- **Backend awareness** — correct use of existing auth, error handling, and API patterns
+- **Frontend quality** — component structure, loading/error states, UX polish
+- **Code quality** — readable, typed, consistent with the existing codebase
+- **README.md** — clear reasoning about decisions and trade-offs
 
 ---
 
-## Project Structure
+## Submission Guidelines
 
-```
-worklo/
-├── app/
-│   ├── (main)/              # Authenticated routes with shared layout
-│   ├── admin/               # Admin panel (users, roles, setup)
-│   ├── api/                 # API route handlers (24+ categories)
-│   │   ├── accounts/
-│   │   ├── admin/
-│   │   ├── analytics/
-│   │   ├── projects/
-│   │   ├── tasks/
-│   │   ├── time-entries/
-│   │   ├── workflows/
-│   │   └── ...
-│   ├── accounts/            # Client account pages
-│   ├── dashboard/           # Main dashboard
-│   ├── login/               # Authentication
-│   ├── onboarding/          # Initial setup flow
-│   ├── layout.tsx           # Root layout with providers
-│   └── globals.css
-├── components/              # Reusable UI components
-│   ├── ui/                  # Radix UI wrappers (button, dialog, etc.)
-│   ├── dashboard/           # Dashboard widgets
-│   └── onboarding/          # Invitation and setup components
-├── lib/
-│   ├── auth.ts              # Supabase auth helpers
-│   ├── rbac.ts              # RBAC module
-│   ├── permission-checker.ts # Hybrid permission validation
-│   ├── permissions.ts       # Permission definitions
-│   ├── supabase.ts          # Supabase client setup
-│   ├── hooks/               # Custom React hooks (useAuth, etc.)
-│   ├── services/            # Business logic services
-│   ├── email/               # Email templates
-│   └── contexts/            # React context providers
-├── supabase/
-│   ├── schema.sql           # Full database schema
-│   └── seed-roles.sql       # Default roles and departments
-├── .env.local.template      # Environment variable template
-├── next.config.ts           # Next.js config (security headers, optimizations)
-├── tailwind.config.js       # Tailwind config
-└── tsconfig.json
-```
+Don't open a PR to this repo. Share your **fork URL**.
 
----
+In your forked repository, include a README that explains:
 
-## Architecture Notes
+- How to run your project.     
+- What you'd improve or do differently if you had more time.   
 
-### Authentication
-
-Supabase Auth handles JWT-based authentication with automatic session refresh. Server-side routes use the service role key via `@supabase/ssr`.
-
-### RBAC (Role-Based Access Control)
-
-Permissions are fully dynamic — roles are created and managed through the admin dashboard rather than being hardcoded. The system supports:
-
-- **Superadmin** — detected via `is_system_role` flag, bypasses all permission checks
-- **Unassigned** — users pending role assignment are redirected to `/welcome`
-- **Custom roles** — scoped to departments with configurable permission sets
-- **Permission context** — checks can be scoped to a specific project, account, or department
-
-Key files: `lib/rbac.ts`, `lib/permission-checker.ts`, `lib/permissions.ts`
-
-### Database
-
-All tables use Row-Level Security (RLS). Service role key bypasses RLS for server-side operations. Soft deletes use `removed_at` timestamps for audit trails. UUID primary keys throughout.
-
-### API Patterns
-
-All API routes live under `app/api/` using the Next.js App Router convention. Responses follow a consistent JSON structure. Rate limiting is optionally backed by Upstash Redis.
-
-### Performance
-
-- Dynamic imports with `Suspense` boundaries for code splitting
-- SWR for client-side caching and revalidation
-- Standalone Next.js output for optimized deployments
-- Optimized package imports for Lucide, Radix UI, and Recharts
-
----
-
-## Deployment
-
-The app is configured for standalone output (`output: 'standalone'` in `next.config.ts`), making it suitable for Docker or Vercel deployments.
-
-```bash
-npm run build
-npm start
-```
-
-For Vercel, connect the repo and set the environment variables in the project settings.
+Make sure your code runs locally based on the instructions in your README.
